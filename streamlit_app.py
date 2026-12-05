@@ -70,6 +70,7 @@ def get_patterns(ids_text, patterns):
 
 
 def predict(pil_img):
+    """Returns (message, data). data is None when there is nothing to show."""
     model = load_model()
     yarn, patterns = load_tables()
 
@@ -80,39 +81,33 @@ def predict(pil_img):
     conf = float(pred[best])
 
     if conf < CONFIDENCE_MIN:
-        return "I'm not sure, try another photo with better lighting."
+        return "I'm not sure, try another photo with better lighting.", None
 
     match = yarn[yarn['class_name'] == names[best]]
     if match.empty:
-        return f"The model says '{names[best]}' but that name is not in your yarn_types table."
+        return f"The model says '{names[best]}' but that name is not in your yarn_types table.", None
     r = match.iloc[0]
 
-    out = [f"## {g(r, 'display_name')} yarn ({conf * 100:.0f}% sure)"]
-    out.append(f"**Hook:** {g(r, 'hook_min_mm')} to {g(r, 'hook_max_mm')} mm")
-    out.append(f"**Best uses:** {g(r, 'best_uses')}")
-    out.append(f"**Best stitches:** {g(r, 'best_stitches')}")
-    out.append(f"**Difficulty:** {g(r, 'difficulty')} ({g(r, 'difficulty_reason')})")
-    out.append(f"**Tip:** {g(r, 'tip')}")
-    out.append(f"**Common mistake:** {g(r, 'common_mistakes')}")
-    out.append(f"**Substitute:** {g(r, 'substitute_yarn')}")
-    out.append(f"**Yardage:** {g(r, 'yardage_estimate')}")
-    out.append(f"**Care:** {g(r, 'care')}")
-
-    links = get_patterns(g(r, 'pattern_ids'), patterns)
-    if links:
-        out.append("### Patterns\n" + "\n".join(links))
-
-    out.append("### Tunisian option")
-    out.append(f"**Suitability:** {g(r, 'tunisian_suitability')}")
-    if g(r, 'tunisian_suitability') != 'rarely':
-        out.append(f"**Best uses:** {g(r, 'tunisian_best_uses')}")
-        out.append(f"**Stitches:** {g(r, 'tunisian_stitches')}")
-    out.append(f"**Tip:** {g(r, 'tunisian_tip')}")
-    t_links = get_patterns(g(r, 'tunisian_pattern_ids'), patterns)
-    if t_links:
-        out.append("\n".join(t_links))
-
-    return "\n\n".join(out)
+    data = {
+        'title': f"{g(r, 'display_name')} yarn",
+        'conf': conf,
+        'hook': f"{g(r, 'hook_min_mm')} to {g(r, 'hook_max_mm')} mm",
+        'uses': g(r, 'best_uses'),
+        'stitches': g(r, 'best_stitches'),
+        'difficulty': f"{g(r, 'difficulty')} ({g(r, 'difficulty_reason')})",
+        'tip': g(r, 'tip'),
+        'mistake': g(r, 'common_mistakes'),
+        'substitute': g(r, 'substitute_yarn'),
+        'yardage': g(r, 'yardage_estimate'),
+        'care': g(r, 'care'),
+        'patterns': get_patterns(g(r, 'pattern_ids'), patterns),
+        'tun_suit': g(r, 'tunisian_suitability'),
+        'tun_uses': g(r, 'tunisian_best_uses'),
+        'tun_stitches': g(r, 'tunisian_stitches'),
+        'tun_tip': g(r, 'tunisian_tip'),
+        'tun_links': get_patterns(g(r, 'tunisian_pattern_ids'), patterns),
+    }
+    return "", data
 
 
 # ---------------------------------------------------------------- design
@@ -180,6 +175,13 @@ div.stButton > button:hover {background:#F2A0B8; color:#5A2A3A;}
 div[data-testid="stVerticalBlockBorderWrapper"] {background:#fff; border-radius:20px;}
 .stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp label {color:#4A3040;}
 .stApp a {color:#C2185B; font-weight:700;}
+div[role="radiogroup"] label {background:#fff; border:1.5px solid #E7A3B8; border-radius:999px; padding:6px 16px; margin-right:6px;}
+div[role="radiogroup"] label:has(input:checked) {background:#F9C6D4; border-color:#C2185B;}
+[data-testid="stFileUploaderDropzone"] {background:#fff; border:2px dashed #E7A3B8; border-radius:24px; padding:24px;}
+[data-testid="stFileUploaderDropzone"] button {background:#F9C6D4; color:#5A2A3A; border:0; border-radius:999px; font-weight:700;}
+[data-testid="stCameraInput"] > div {border-radius:24px; overflow:hidden;}
+[data-testid="stCameraInput"] button {background:#F9C6D4; color:#5A2A3A; border:0; border-radius:999px; font-weight:700;}
+[data-testid="stExpander"] {background:#fff; border:0; border-radius:18px; box-shadow:0 4px 14px rgba(194,24,91,.10);}
 </style>
 """
 
@@ -231,36 +233,49 @@ TOOLS = [
 
 PLAYLIST = "PLLpVur4DPg1jlHpxaXYxXMDJK3AUCbwL_"
 
-PLAYER = (
-    '<div style="position:relative;width:100%;padding-bottom:56.25%;'
-    'border-radius:18px;overflow:hidden;margin:8px 0">'
-    f'<iframe src="https://www.youtube.com/embed/videoseries?list={PLAYLIST}" '
-    'title="Crochet for beginners playlist" '
-    'style="position:absolute;inset:0;width:100%;height:100%;border:0" '
-    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
-    'allowfullscreen></iframe></div>'
-    '<p style="font-size:14px">Video not showing? '
-    f'<a href="https://youtube.com/playlist?list={PLAYLIST}" target="_blank" style="color:#C2185B">'
-    'Open the playlist on YouTube</a></p>'
-)
-
-START_HTML = (
-    '<div style="font-family:sans-serif;color:#4A3040;background:#fff;border-radius:20px;padding:16px 20px">'
-    '<h2 style="margin:0 0 6px">New to crochet? Start here</h2>'
-    '<p>Watch these in order, they start from the very basics.</p>'
-    + PLAYER +
-    '<h3>Basic stitches (US terms)</h3>' + ''.join(row(*s) for s in STITCHES) +
-    '<h3>What you need</h3>' + ''.join(row(*t) for t in TOOLS) +
-    '</div>'
-)
-
 
 # ---------------------------------------------------------------- pages
 
 st.markdown(PAGE_CSS, unsafe_allow_html=True)
+st.session_state.setdefault('entered', False)
 
-if 'entered' not in st.session_state:
-    st.session_state.entered = False
+
+def show_result(d):
+    st.markdown(f"### {d['title']}  ({d['conf'] * 100:.0f}% sure)")
+    st.markdown(f"**Hook:** {d['hook']}")
+    st.markdown(f"**Best uses:** {d['uses']}")
+
+    with st.expander("Tips and common mistakes", expanded=True):
+        st.markdown(f"**Tip:** {d['tip']}")
+        st.markdown(f"**Common mistake:** {d['mistake']}")
+        st.markdown(f"**Best stitches:** {d['stitches']}")
+        st.markdown(f"**Difficulty:** {d['difficulty']}")
+
+    with st.expander("Patterns for this yarn", expanded=True):
+        if d['patterns']:
+            st.markdown("\n".join(d['patterns']))
+        else:
+            st.write("No pattern added yet.")
+
+    with st.expander("Tunisian crochet option"):
+        st.markdown(f"**Suitability:** {d['tun_suit']}")
+        if d['tun_suit'] != 'rarely':
+            st.markdown(f"**Best uses:** {d['tun_uses']}")
+            st.markdown(f"**Stitches:** {d['tun_stitches']}")
+        st.markdown(f"**Tip:** {d['tun_tip']}")
+        if d['tun_links']:
+            st.markdown("\n".join(d['tun_links']))
+
+    with st.expander("Care, yardage and substitutes"):
+        st.markdown(f"**Care:** {d['care']}")
+        st.markdown(f"**Yardage:** {d['yardage']}")
+        st.markdown(f"**Substitute:** {d['substitute']}")
+
+
+def rows_box(items):
+    return ('<div style="font-family:sans-serif;color:#4A3040;background:#fff;'
+            'border-radius:20px;padding:6px 16px">' + ''.join(row(*i) for i in items) + '</div>')
+
 
 if not st.session_state.entered:
     components.html(HERO_PAGE, height=250)
@@ -274,17 +289,38 @@ else:
     tab_helper, tab_start = st.tabs(["Yarn Helper", "Start here"])
 
     with tab_helper:
-        shot = st.camera_input("Take a photo of your yarn")
-        uploaded = st.file_uploader("Or upload one", type=["jpg", "jpeg", "png", "webp"])
-        chosen = shot or uploaded
+        st.markdown("**1.** Choose how to add your yarn. **2.** Add a clear photo. **3.** Read the result below.")
+        source = st.radio("How do you want to add your yarn?",
+                          ["Take a photo", "Upload a photo"], horizontal=True)
+        if source == "Take a photo":
+            chosen = st.camera_input("Take a photo of your yarn")
+        else:
+            chosen = st.file_uploader("Choose a photo from your gallery",
+                                      type=["jpg", "jpeg", "png", "webp"])
+        st.caption("Tip: good light and a close-up of the yarn work best.")
 
         with st.container(border=True):
             if chosen is None:
-                st.write("Your result will appear here after you take or upload a photo.")
+                st.write("Your result will appear here after you add a photo.")
             else:
                 with st.spinner("Looking at your yarn..."):
-                    result = predict(Image.open(chosen))
-                st.markdown(result)
+                    message, data = predict(Image.open(chosen))
+                if data is None:
+                    st.warning(message)
+                else:
+                    show_result(data)
 
     with tab_start:
-        components.html(START_HTML, height=1700, scrolling=True)
+        watch, stitches, tools = st.tabs(["Watch", "Stitches", "Tools"])
+        with watch:
+            st.markdown("Watch these in order, they start from the very basics.")
+            components.iframe(f"https://www.youtube.com/embed/videoseries?list={PLAYLIST}", height=300)
+            st.markdown(f"[Open the playlist on YouTube](https://youtube.com/playlist?list={PLAYLIST})")
+        with stitches:
+            components.html(rows_box(STITCHES), height=100 * len(STITCHES) + 30)
+        with tools:
+            components.html(rows_box(TOOLS), height=100 * len(TOOLS) + 30)
+
+    if st.button("Back to welcome"):
+        st.session_state.entered = False
+        st.rerun()
