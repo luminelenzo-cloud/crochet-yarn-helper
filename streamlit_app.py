@@ -17,7 +17,22 @@ import streamlit.components.v1 as components
 from PIL import Image
 
 st.set_page_config(page_title="Crochet Yarn Helper", page_icon="🧶", layout="centered")
+#the app logo
+ICON_URL = "https://raw.githubusercontent.com/luminelenzo-cloud/crochet-yarn-helper/main/icon.png"
 
+components.html(f"""
+<script>
+const d = window.parent.document;
+d.querySelectorAll('link[rel*="icon"]').forEach(e => e.remove());
+for (const rel of ['icon', 'apple-touch-icon']) {{
+  const l = d.createElement('link');
+  l.rel = rel;
+  l.href = '{ICON_URL}';
+  if (rel === 'apple-touch-icon') l.sizes = '180x180';
+  d.head.appendChild(l);
+}}
+</script>
+""", height=0)
 HERE = os.path.dirname(os.path.abspath(__file__))
 names = ['fine', 'fluffy', 'lace', 'worsted']   # same order as training
 CONFIDENCE_MIN = 0.60
