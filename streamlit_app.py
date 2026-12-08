@@ -39,6 +39,74 @@ names = ['fine', 'fluffy', 'lace', 'worsted']   # same order as training
 CONFIDENCE_MIN = 0.60
 
 
+# ---------------------------------------------------------------- languages
+# The app includes six built-in interface languages. Yarn-table/model content
+# remains as stored in the CSV files unless those data files are translated too.
+LANGUAGES = {
+    "English": "en", "العربية": "ar", "Français": "fr",
+    "Español": "es", "Deutsch": "de", "Italiano": "it",
+}
+
+TRANSLATIONS = {
+"Choose your language": {"ar":"اختر لغتك", "fr":"Choisissez votre langue", "es":"Elige tu idioma", "de":"Sprache auswählen", "it":"Scegli la lingua"},
+"Choose your theme": {"ar":"اختر المظهر", "fr":"Choisissez votre thème", "es":"Elige tu tema", "de":"Design auswählen", "it":"Scegli il tema"},
+"Crochet Yarn Helper": {"ar":"مساعد خيوط الكروشيه", "fr":"Assistant fils de crochet", "es":"Asistente de hilos de crochet", "de":"Häkelgarn-Assistent", "it":"Assistente per filati all’uncinetto"},
+"Cozy crochet, one stitch at a time": {"ar":"كروشيه دافئ، غرزةً بعد غرزة", "fr":"Un crochet tout doux, maille après maille", "es":"Crochet acogedor, punto a punto", "de":"Gemütliches Häkeln, Masche für Masche", "it":"Uncinetto accogliente, punto dopo punto"},
+"Snap any yarn to find the right hook size, learn beginner stitches, and keep your projects in one tidy place.": {"ar":"التقط صورة لأي خيط لمعرفة مقاس الإبرة المناسب، وتعلّم الغرز الأساسية، واجمع مشاريعك في مكان واحد.", "fr":"Photographiez un fil pour trouver la bonne taille de crochet, apprendre les points de base et garder vos projets au même endroit.", "es":"Fotografía cualquier hilo para encontrar el ganchillo adecuado, aprender puntos básicos y organizar tus proyectos.", "de":"Fotografiere ein Garn, finde die passende Häkelnadel, lerne Grundmaschen und verwalte deine Projekte an einem Ort.", "it":"Fotografa un filato per trovare l’uncinetto giusto, imparare i punti base e organizzare i tuoi progetti."},
+"Your crochet assistant": {"ar":"مساعد الكروشيه الخاص بك", "fr":"Votre assistant crochet", "es":"Tu asistente de crochet", "de":"Dein Häkelassistent", "it":"Il tuo assistente uncinetto"},
+"Yarn Helper": {"ar":"مساعد الخيوط", "fr":"Assistant fils", "es":"Asistente de hilos", "de":"Garn-Assistent", "it":"Assistente filati"},
+"Start here": {"ar":"ابدأ من هنا", "fr":"Commencer ici", "es":"Empieza aquí", "de":"Hier starten", "it":"Inizia qui"},
+"My work": {"ar":"أعمالي", "fr":"Mes créations", "es":"Mis trabajos", "de":"Meine Arbeiten", "it":"I miei lavori"},
+"1. Choose how to add your yarn. 2. Add a clear photo. 3. Read the result below.": {"ar":"١. اختر طريقة إضافة الخيط. ٢. أضف صورة واضحة. ٣. اقرأ النتيجة أدناه.", "fr":"1. Choisissez comment ajouter votre fil. 2. Ajoutez une photo nette. 3. Consultez le résultat ci-dessous.", "es":"1. Elige cómo añadir el hilo. 2. Añade una foto clara. 3. Lee el resultado.", "de":"1. Wähle aus, wie du dein Garn hinzufügst. 2. Lade ein klares Foto hoch. 3. Lies das Ergebnis.", "it":"1. Scegli come aggiungere il filato. 2. Aggiungi una foto nitida. 3. Leggi il risultato."},
+"How do you want to add your yarn?": {"ar":"كيف تريد إضافة الخيط؟", "fr":"Comment souhaitez-vous ajouter votre fil ?", "es":"¿Cómo quieres añadir el hilo?", "de":"Wie möchtest du dein Garn hinzufügen?", "it":"Come vuoi aggiungere il filato?"},
+"Take a photo": {"ar":"التقط صورة", "fr":"Prendre une photo", "es":"Tomar una foto", "de":"Foto aufnehmen", "it":"Scatta una foto"},
+"Upload a photo": {"ar":"حمّل صورة", "fr":"Importer une photo", "es":"Subir una foto", "de":"Foto hochladen", "it":"Carica una foto"},
+"Take a photo of your yarn": {"ar":"التقط صورة للخيط", "fr":"Photographiez votre fil", "es":"Toma una foto del hilo", "de":"Fotografiere dein Garn", "it":"Fotografa il filato"},
+"Choose a photo from your gallery": {"ar":"اختر صورة من معرض الصور", "fr":"Choisissez une photo dans votre galerie", "es":"Elige una foto de tu galería", "de":"Wähle ein Foto aus deiner Galerie", "it":"Scegli una foto dalla galleria"},
+"Tip: good light and a close-up of the yarn work best.": {"ar":"نصيحة: استخدم إضاءة جيدة وصورة قريبة للخيط.", "fr":"Conseil : une bonne lumière et un gros plan du fil donnent de meilleurs résultats.", "es":"Consejo: usa buena luz y una foto cercana del hilo.", "de":"Tipp: Gutes Licht und eine Nahaufnahme des Garns funktionieren am besten.", "it":"Suggerimento: usa una buona luce e una foto ravvicinata del filato."},
+"Your result will appear here after you add a photo.": {"ar":"ستظهر النتيجة هنا بعد إضافة صورة.", "fr":"Le résultat apparaîtra ici après l’ajout d’une photo.", "es":"El resultado aparecerá aquí después de añadir una foto.", "de":"Dein Ergebnis erscheint hier, sobald du ein Foto hinzugefügt hast.", "it":"Il risultato apparirà qui dopo aver aggiunto una foto."},
+"Looking at your yarn...": {"ar":"جارٍ فحص الخيط...", "fr":"Analyse de votre fil...", "es":"Analizando el hilo...", "de":"Garn wird analysiert...", "it":"Analisi del filato..."},
+"Back to welcome": {"ar":"العودة إلى البداية", "fr":"Retour à l’accueil", "es":"Volver al inicio", "de":"Zurück zur Startseite", "it":"Torna alla schermata iniziale"},
+"Watch": {"ar":"شاهد", "fr":"Regarder", "es":"Ver", "de":"Ansehen", "it":"Guarda"},
+"Stitches": {"ar":"الغرز", "fr":"Points", "es":"Puntos", "de":"Maschen", "it":"Punti"},
+"Tools": {"ar":"الأدوات", "fr":"Outils", "es":"Herramientas", "de":"Werkzeuge", "it":"Strumenti"},
+"Watch these in order, they start from the very basics.": {"ar":"شاهد هذه الدروس بالترتيب؛ فهي تبدأ من الأساسيات.", "fr":"Regardez ces vidéos dans l’ordre : elles commencent par les bases.", "es":"Mira estos vídeos en orden; empiezan desde lo más básico.", "de":"Sieh dir die Videos der Reihe nach an. Sie beginnen mit den Grundlagen.", "it":"Guarda questi video in ordine: partono dalle basi."},
+"My crochet work": {"ar":"أعمالي في الكروشيه", "fr":"Mes créations au crochet", "es":"Mis trabajos de crochet", "de":"Meine Häkelarbeiten", "it":"I miei lavori all’uncinetto"},
+"Photos are saved only on this phone. Nobody else can see them.": {"ar":"تُحفظ الصور على هذا الهاتف فقط. لا يمكن لأي شخص آخر رؤيتها.", "fr":"Les photos sont enregistrées uniquement sur ce téléphone. Personne d’autre ne peut les voir.", "es":"Las fotos se guardan solo en este teléfono. Nadie más puede verlas.", "de":"Fotos werden nur auf diesem Gerät gespeichert. Niemand sonst kann sie sehen.", "it":"Le foto vengono salvate solo su questo telefono. Nessun altro può vederle."},
+"Name your project (optional)": {"ar":"سمِّ مشروعك (اختياري)", "fr":"Nommez votre projet (facultatif)", "es":"Pon nombre a tu proyecto (opcional)", "de":"Gib deinem Projekt einen Namen (optional)", "it":"Dai un nome al progetto (facoltativo)"},
+"Add from gallery": {"ar":"إضافة من المعرض", "fr":"Ajouter depuis la galerie", "es":"Añadir desde la galería", "de":"Aus Galerie hinzufügen", "it":"Aggiungi dalla galleria"},
+"Nothing saved yet. Take your first photo!": {"ar":"لا توجد صور محفوظة بعد. التقط صورتك الأولى!", "fr":"Aucune photo enregistrée. Prenez votre première photo !", "es":"Aún no hay nada guardado. ¡Toma tu primera foto!", "de":"Noch nichts gespeichert. Mach dein erstes Foto!", "it":"Non hai ancora salvato nulla. Scatta la tua prima foto!"},
+"Download": {"ar":"تنزيل", "fr":"Télécharger", "es":"Descargar", "de":"Herunterladen", "it":"Scarica"},
+"Delete": {"ar":"حذف", "fr":"Supprimer", "es":"Eliminar", "de":"Löschen", "it":"Elimina"},
+"Delete this photo?": {"ar":"هل تريد حذف هذه الصورة؟", "fr":"Supprimer cette photo ?", "es":"¿Eliminar esta foto?", "de":"Dieses Foto löschen?", "it":"Eliminare questa foto?"},
+"Saving...": {"ar":"جارٍ الحفظ...", "fr":"Enregistrement...", "es":"Guardando...", "de":"Wird gespeichert...", "it":"Salvataggio..."},
+"Could not save this photo.": {"ar":"تعذّر حفظ هذه الصورة.", "fr":"Impossible d’enregistrer cette photo.", "es":"No se pudo guardar esta foto.", "de":"Dieses Foto konnte nicht gespeichert werden.", "it":"Impossibile salvare questa foto."},
+"Saving is not available in this browser.": {"ar":"الحفظ غير متاح في هذا المتصفح.", "fr":"L’enregistrement n’est pas disponible dans ce navigateur.", "es":"Guardar no está disponible en este navegador.", "de":"Speichern ist in diesem Browser nicht verfügbar.", "it":"Il salvataggio non è disponibile in questo browser."},
+"Hook size": {"ar":"مقاس الإبرة", "fr":"Taille du crochet", "es":"Tamaño del ganchillo", "de":"Nadelstärke", "it":"Misura dell’uncinetto"},
+"Best uses": {"ar":"أفضل الاستخدامات", "fr":"Meilleures utilisations", "es":"Mejores usos", "de":"Beste Verwendung", "it":"Usi migliori"},
+"Tips": {"ar":"نصائح", "fr":"Conseils", "es":"Consejos", "de":"Tipps", "it":"Consigli"},
+"Tip": {"ar":"نصيحة", "fr":"Conseil", "es":"Consejo", "de":"Tipp", "it":"Consiglio"},
+"Common mistake": {"ar":"خطأ شائع", "fr":"Erreur fréquente", "es":"Error común", "de":"Häufiger Fehler", "it":"Errore comune"},
+"Best stitches": {"ar":"أفضل الغرز", "fr":"Meilleurs points", "es":"Mejores puntos", "de":"Beste Maschen", "it":"Punti migliori"},
+"Difficulty": {"ar":"الصعوبة", "fr":"Difficulté", "es":"Dificulté", "de":"Schwierigkeit", "it":"Difficoltà"},
+"Patterns": {"ar":"الأنماط", "fr":"Modèles", "es":"Patrones", "de":"Muster", "it":"Schemi"},
+"No pattern added yet.": {"ar":"لم تتم إضافة أي نمط بعد.", "fr":"Aucun modèle ajouté pour le moment.", "es":"Aún no se ha añadido ningún patrón.", "de":"Noch kein Muster hinzugefügt.", "it":"Nessuno schema aggiunto."},
+"Tunisian": {"ar":"الكروشيه التونسي", "fr":"Crochet tunisien", "es":"Ganchillo tunecino", "de":"Tunesisches Häkeln", "it":"Uncinetto tunisino"},
+"Suitability": {"ar":"مدى الملاءمة", "fr":"Adaptation", "es":"Idoneidad", "de":"Eignung", "it":"Idoneità"},
+"Care": {"ar":"العناية", "fr":"Entretien", "es":"Cuidados", "de":"Pflege", "it":"Cura"},
+"Yardage": {"ar":"كمية الخيط", "fr":"Métrage", "es":"Metraje", "de":"Lauflänge", "it":"Lunghezza del filato"},
+"Substitute": {"ar":"البديل", "fr":"Substitut", "es":"Sustituto", "de":"Ersatz", "it":"Sostituto"},
+"Watch video": {"ar":"شاهد الفيديو", "fr":"Voir la vidéo", "es":"Ver vídeo", "de":"Video ansehen", "it":"Guarda il video"},
+}
+
+TRANSLATIONS.update({'Chain (ch)': {'ar': 'السلسلة (ch)', 'fr': 'Maille en l’air (ch)', 'es': 'Cadena (cad)', 'de': 'Luftmasche (LM)', 'it': 'Catenella (cat)'}, 'The base of every project': {'ar': 'أساس كل مشروع', 'fr': 'La base de chaque projet', 'es': 'La base de cada proyecto', 'de': 'Die Grundlage jedes Projekts', 'it': 'La base di ogni progetto'}, 'Slip stitch (sl st)': {'ar': 'غرزة منزلقة (sl st)', 'fr': 'Maille coulée (mc)', 'es': 'Punto raso (pr)', 'de': 'Kettmasche (KM)', 'it': 'Maglia bassissima (mbss)'}, 'Joins rounds and finishes the edge': {'ar': 'تصل بين الدوائر وتنهي الحواف', 'fr': 'Assemble les tours et termine le bord', 'es': 'Une vueltas y remata el borde', 'de': 'Verbindet Runden und beendet den Rand', 'it': 'Unisce i giri e rifinisce il bordo'}, 'Single crochet (sc)': {'ar': 'غرزة الحشو (sc)', 'fr': 'Maille serrée (ms)', 'es': 'Punto bajo (pb)', 'de': 'Feste Masche (fM)', 'it': 'Maglia bassa (mb)'}, 'The easiest stitch, tight and dense': {'ar': 'أسهل غرزة، متماسكة وكثيفة', 'fr': 'Le point le plus simple, serré et dense', 'es': 'El punto más fácil, firme y compacto', 'de': 'Die einfachste, feste und dichte Masche', 'it': 'Il punto più semplice, fitto e compatto'}, 'Half double crochet (hdc)': {'ar': 'نصف عمود (hdc)', 'fr': 'Demi-bride (demi-br)', 'es': 'Medio punto alto (mpa)', 'de': 'Halbes Stäbchen (hStb)', 'it': 'Mezza maglia alta (mma)'}, 'Between single and double crochet': {'ar': 'بين غرزة الحشو والعمود', 'fr': 'Entre la maille serrée et la bride', 'es': 'Entre el punto bajo y el alto', 'de': 'Zwischen fester Masche und Stäbchen', 'it': 'Tra maglia bassa e maglia alta'}, 'Double crochet (dc)': {'ar': 'غرزة العمود (dc)', 'fr': 'Bride (br)', 'es': 'Punto alto (pa)', 'de': 'Stäbchen (Stb)', 'it': 'Maglia alta (ma)'}, 'Taller stitch, works up fast': {'ar': 'غرزة أطول وسريعة الإنجاز', 'fr': 'Un point plus haut, qui monte vite', 'es': 'Un punto más alto que avanza rápido', 'de': 'Eine höhere Masche, die schnell wächst', 'it': 'Un punto più alto e veloce da lavorare'}, 'Magic ring': {'ar': 'الحلقة السحرية', 'fr': 'Cercle magique', 'es': 'Anillo mágico', 'de': 'Fadenring', 'it': 'Anello magico'}, 'Starts round pieces like plushies': {'ar': 'تبدأ بها القطع الدائرية مثل الدمى', 'fr': 'Commence les ouvrages ronds comme les peluches', 'es': 'Inicia piezas redondas como los muñecos', 'de': 'Beginnt runde Teile wie Kuscheltiere', 'it': 'Avvia lavori rotondi come i pupazzi'}, 'Crochet hook': {'ar': 'إبرة الكروشيه', 'fr': 'Crochet', 'es': 'Ganchillo', 'de': 'Häkelnadel', 'it': 'Uncinetto'}, 'The size is on your yarn label': {'ar': 'ستجد المقاس على ملصق الخيط', 'fr': 'La taille est indiquée sur l’étiquette du fil', 'es': 'El tamaño aparece en la etiqueta del hilo', 'de': 'Die Größe steht auf dem Garnetikett', 'it': 'La misura è indicata sull’etichetta del filato'}, 'Darning needle': {'ar': 'إبرة خياطة الصوف', 'fr': 'Aiguille à laine', 'es': 'Aguja lanera', 'de': 'Wollnadel', 'it': 'Ago da lana'}, 'Also called a yarn needle, for weaving in ends': {'ar': 'تُسمّى أيضًا إبرة الصوف، لإخفاء الأطراف', 'fr': 'Aussi appelée aiguille à laine, pour rentrer les fils', 'es': 'También llamada aguja lanera, para esconder los extremos', 'de': 'Auch Wollnadel genannt, zum Vernähen der Fäden', 'it': 'Chiamato anche ago da lana, per nascondere le estremità'}, 'Scissors': {'ar': 'مقص', 'fr': 'Ciseaux', 'es': 'Tijeras', 'de': 'Schere', 'it': 'Forbici'}, 'Small and sharp': {'ar': 'صغير وحاد', 'fr': 'Petits et bien aiguisés', 'es': 'Pequeñas y afiladas', 'de': 'Klein und scharf', 'it': 'Piccole e affilate'}, 'Stitch markers': {'ar': 'علامات الغرز', 'fr': 'Marqueurs de mailles', 'es': 'Marcadores de puntos', 'de': 'Maschenmarkierer', 'it': 'Marcapunti'}, 'Mark the start of a round': {'ar': 'تحدد بداية الجولة', 'fr': 'Marquent le début d’un tour', 'es': 'Marcan el inicio de una vuelta', 'de': 'Markieren den Rundenanfang', 'it': 'Segnano l’inizio del giro'}, 'Row counter': {'ar': 'عداد الصفوف', 'fr': 'Compte-rangs', 'es': 'Contador de vueltas', 'de': 'Reihenzähler', 'it': 'Contagiri'}, 'Keeps track of your rows': {'ar': 'يساعدك على تتبع الصفوف', 'fr': 'Permet de suivre vos rangs', 'es': 'Te ayuda a contar las vueltas', 'de': 'Behält den Überblick über deine Reihen', 'it': 'Tiene traccia dei tuoi giri'}})
+
+def tr(text):
+    code = st.session_state.get("language_code", "en")
+    return TRANSLATIONS.get(text, {}).get(code, text)
+
+
+
 # ---------------------------------------------------------------- data + model
 
 def clean_columns(df):
@@ -190,13 +258,14 @@ p {margin:0; font-size:14px; line-height:1.5; color:#5F6B63;}
 @media (prefers-reduced-motion: reduce) {.fl {animation:none;}}
 </style>"""
     body = ('<div class="card"><div class="art">' + art + '</div>'
-            '<h1>Cozy crochet, one stitch at a time</h1>'
-            '<p>Snap any yarn to find the right hook size, learn beginner stitches, and keep your projects in one tidy place.</p></div>')
+            f'<h1>{tr("Cozy crochet, one stitch at a time")}</h1>'
+            f'<p>{tr("Snap any yarn to find the right hook size, learn beginner stitches, and keep your projects in one tidy place.")}</p></div>')
     return css + body
 
 
-BANNER = ('<div style="display:flex;align-items:center;gap:10px;padding:4px 2px 14px">' + icon(40) +
-          '<div style="font-weight:800;font-size:20px;color:#1F2A24">Crochet Yarn Helper</div></div>')
+def banner():
+    return ('<div style="display:flex;align-items:center;gap:10px;padding:4px 2px 14px">' + icon(40) +
+            f'<div style="font-weight:800;font-size:20px;color:#1F2A24">{tr("Crochet Yarn Helper")}</div></div>')
 
 PAGE_CSS = """
 <style>
@@ -241,6 +310,111 @@ div[role="radiogroup"] label:has(input:checked) p {color:#fff;}
 .hook-row span {color:#1E4D3B; font-weight:800;}
 </style>
 """
+
+
+# ---------------------------------------------------------------- floating crochet decorations
+
+def install_floating_decor():
+    """Add subtle, lightweight crochet-themed decorations behind the app content."""
+    components.html("""
+    <script>
+    (function () {
+      const doc = window.parent.document;
+      if (doc.getElementById('crochet-floating-decor')) return;
+
+      const app = doc.querySelector('.stApp');
+      if (!app) return;
+
+      const layer = doc.createElement('div');
+      layer.id = 'crochet-floating-decor';
+      layer.innerHTML = `
+        <span class="crochet-float yarn yarn-one">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="29" fill="#D9A6A0"/>
+            <path d="M14 34c16 9 36 9 52-2M12 45c18 8 39 7 56-3M25 15c8 17 11 35 6 51M48 13c-8 17-11 37-5 54" fill="none" stroke="#A96F72" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="crochet-float flower flower-one">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <g fill="#E8B9C8"><ellipse cx="40" cy="19" rx="10" ry="15"/><ellipse cx="40" cy="61" rx="10" ry="15"/><ellipse cx="19" cy="40" rx="15" ry="10"/><ellipse cx="61" cy="40" rx="15" ry="10"/><ellipse cx="25" cy="25" rx="10" ry="14" transform="rotate(-45 25 25)"/><ellipse cx="55" cy="25" rx="10" ry="14" transform="rotate(45 55 25)"/><ellipse cx="25" cy="55" rx="10" ry="14" transform="rotate(45 25 55)"/><ellipse cx="55" cy="55" rx="10" ry="14" transform="rotate(-45 55 55)"/></g>
+            <circle cx="40" cy="40" r="10" fill="#E9C77B"/>
+            <path d="M35 37q5-5 10 0M35 43q5 5 10 0" fill="none" stroke="#B58B4C" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="crochet-float bear bear-one">
+          <svg viewBox="0 0 90 90" aria-hidden="true">
+            <g fill="#C99B78" stroke="#A8795D" stroke-width="2.2">
+              <circle cx="25" cy="25" r="13"/><circle cx="65" cy="25" r="13"/><circle cx="45" cy="46" r="30"/>
+            </g>
+            <g fill="none" stroke="#E8C6A8" stroke-width="2" opacity=".8">
+              <path d="M24 22q7 5 13 0M51 22q7 5 13 0M22 42q10 6 18 0M50 42q10 6 18 0M28 57q17 9 34 0"/>
+            </g>
+            <ellipse cx="45" cy="55" rx="15" ry="11" fill="#F0D8C1"/>
+            <circle cx="35" cy="43" r="2.7" fill="#49352D"/><circle cx="55" cy="43" r="2.7" fill="#49352D"/>
+            <path d="M42 53q3-3 6 0q-3 5-6 0" fill="#8C5D4B"/>
+          </svg>
+        </span>
+        <span class="crochet-float heart heart-one">♡</span>
+        <span class="crochet-float yarn yarn-two">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="29" fill="#AFC5A3"/>
+            <path d="M14 34c16 9 36 9 52-2M12 45c18 8 39 7 56-3M25 15c8 17 11 35 6 51M48 13c-8 17-11 37-5 54" fill="none" stroke="#6E8F72" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="crochet-float flower flower-two">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <g fill="#E7C98B"><ellipse cx="40" cy="19" rx="9" ry="14"/><ellipse cx="40" cy="61" rx="9" ry="14"/><ellipse cx="19" cy="40" rx="14" ry="9"/><ellipse cx="61" cy="40" rx="14" ry="9"/><ellipse cx="25" cy="25" rx="9" ry="13" transform="rotate(-45 25 25)"/><ellipse cx="55" cy="25" rx="9" ry="13" transform="rotate(45 55 25)"/><ellipse cx="25" cy="55" rx="9" ry="13" transform="rotate(45 25 55)"/><ellipse cx="55" cy="55" rx="9" ry="13" transform="rotate(-45 55 55)"/></g>
+            <circle cx="40" cy="40" r="10" fill="#C77B5A"/>
+          </svg>
+        </span>
+      `;
+
+      const style = doc.createElement('style');
+      style.id = 'crochet-floating-style';
+      style.textContent = `
+        #crochet-floating-decor {
+          position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+          z-index: 0; contain: layout paint;
+        }
+        #crochet-floating-decor .crochet-float {
+          position: absolute; display: block; opacity: .42;
+          animation: crochet-drift 9s ease-in-out infinite;
+          filter: drop-shadow(0 4px 7px rgba(65, 65, 45, .08));
+        }
+        #crochet-floating-decor svg { width: 100%; height: 100%; display: block; }
+        #crochet-floating-decor .yarn { width: 58px; height: 58px; }
+        #crochet-floating-decor .yarn-one { top: 16%; left: 3%; animation-delay: -2s; }
+        #crochet-floating-decor .yarn-two { right: 4%; bottom: 15%; width: 48px; height: 48px; animation-delay: -6s; }
+        #crochet-floating-decor .flower { width: 48px; height: 48px; }
+        #crochet-floating-decor .flower-one { top: 38%; right: 3%; animation-delay: -4s; }
+        #crochet-floating-decor .flower-two { bottom: 25%; left: 5%; width: 38px; height: 38px; animation-delay: -1s; }
+        #crochet-floating-decor .bear { width: 66px; height: 66px; }
+        #crochet-floating-decor .bear-one { top: 70%; right: 7%; animation-delay: -5s; }
+        #crochet-floating-decor .heart { top: 12%; right: 17%; color: #C77B8A; font: 42px Georgia, serif; animation-delay: -3s; }
+        @keyframes crochet-drift {
+          0%, 100% { transform: translate3d(0, 0, 0) rotate(-7deg); }
+          50% { transform: translate3d(7px, -18px, 0) rotate(8deg); }
+        }
+        @media (max-width: 640px) {
+          #crochet-floating-decor .yarn { width: 40px; height: 40px; }
+          #crochet-floating-decor .flower { width: 34px; height: 34px; }
+          #crochet-floating-decor .bear { width: 48px; height: 48px; }
+          #crochet-floating-decor .heart { font-size: 30px; }
+          #crochet-floating-decor .yarn-one { left: 1%; top: 20%; }
+          #crochet-floating-decor .flower-one { right: 1%; top: 45%; }
+          #crochet-floating-decor .bear-one { right: 2%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #crochet-floating-decor .crochet-float { animation: none; }
+        }
+        .stApp .block-container { position: relative; z-index: 1; }
+      `;
+      doc.head.appendChild(style);
+      app.prepend(layer);
+    })();
+    </script>
+    """, height=0)
+
 
 # ---------------------------------------------------------------- themes
 
@@ -351,8 +525,8 @@ def row(icon_svg, title, desc, key):
             'background:#fff;border:1px solid #E3E7DC;border-radius:16px">'
             '<div style="flex:none;width:44px;height:44px;border-radius:12px;background:#EEF2E8;'
             f'display:flex;align-items:center;justify-content:center">{icon_svg}</div>'
-            f'<div style="flex:1"><b>{title}</b>'
-            f'<div style="font-size:14px;color:#5F6B63;margin-top:2px">{desc}</div>{watch}</div>'
+            f'<div style="flex:1"><b>{tr(title)}</b>'
+            f'<div style="font-size:14px;color:#5F6B63;margin-top:2px">{tr(desc)}</div>{watch}</div>'
             f'{photo(key)}</div>')
 
 
@@ -402,17 +576,41 @@ try {{
 
 st.session_state.setdefault('entered', False)
 st.session_state.setdefault('theme', 'Sage & Forest')
+st.session_state.setdefault('language', 'English')
 
-theme_name = st.selectbox(
-    "🎨 Choose your theme",
-    list(THEMES.keys()),
-    key="theme",
-)
+lang_col, theme_col = st.columns(2)
+with lang_col:
+    language_name = st.selectbox(
+        "🌐 " + tr("Choose your language"),
+        list(LANGUAGES.keys()),
+        key="language",
+    )
+st.session_state.language_code = LANGUAGES[language_name]
+with theme_col:
+    theme_name = st.selectbox(
+        "🎨 " + tr("Choose your theme"),
+        list(THEMES.keys()),
+        key="theme",
+    )
+
+if st.session_state.language_code == 'ar':
+    st.markdown("""<style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+    .stApp, .stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3,
+    .stApp button, .stApp input, .stApp textarea, .stApp [data-baseweb] {
+      font-family:'Noto Naskh Arabic','Arial',sans-serif !important;
+    }
+    .stApp .block-container {direction:rtl; text-align:right;}
+    .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stCaptionContainer"] {direction:rtl;text-align:right;}
+    .stApp [data-testid="stFileUploaderDropzone"] {direction:rtl;}
+    </style>""", unsafe_allow_html=True)
 
 st.markdown(
     apply_theme(PAGE_CSS, theme_name),
     unsafe_allow_html=True,
 )
+
+install_floating_decor()
 
 sound = st.session_state.pop('sound', None)
 if sound:
@@ -449,35 +647,35 @@ components.html("""
 
 def show_result(d):
     st.markdown(f"### {d['title']}  ({d['conf'] * 100:.0f}% sure)")
-    st.markdown(f'<div class="hook-row"><b>Hook size</b><span>{d["hook"]}</span></div>',
+    st.markdown(f'<div class="hook-row"><b>{tr("Hook size")}</b><span>{d["hook"]}</span></div>',
                 unsafe_allow_html=True)
-    st.markdown(f"**Best uses:** {d['uses']}")
+    st.markdown(f"**{tr('Best uses')}:** {d['uses']}")
 
-    with st.expander("Tips", expanded=True):
-        st.markdown(f"**Tip:** {d['tip']}")
-        st.markdown(f"**Common mistake:** {d['mistake']}")
-        st.markdown(f"**Best stitches:** {d['stitches']}")
-        st.markdown(f"**Difficulty:** {d['difficulty']}")
+    with st.expander(tr("Tips"), expanded=True):
+        st.markdown(f"**{tr('Tip')}:** {d['tip']}")
+        st.markdown(f"**{tr('Common mistake')}:** {d['mistake']}")
+        st.markdown(f"**{tr('Best stitches')}:** {d['stitches']}")
+        st.markdown(f"**{tr('Difficulty')}:** {d['difficulty']}")
 
-    with st.expander("Patterns", expanded=True):
+    with st.expander(tr("Patterns"), expanded=True):
         if d['patterns']:
             st.markdown("\n".join(d['patterns']))
         else:
-            st.write("No pattern added yet.")
+            st.write(tr("No pattern added yet."))
 
-    with st.expander("Tunisian"):
-        st.markdown(f"**Suitability:** {d['tun_suit']}")
+    with st.expander(tr("Tunisian")):
+        st.markdown(f"**{tr('Suitability')}:** {d['tun_suit']}")
         if d['tun_suit'] != 'rarely':
-            st.markdown(f"**Best uses:** {d['tun_uses']}")
-            st.markdown(f"**Stitches:** {d['tun_stitches']}")
+            st.markdown(f"**{tr('Best uses')}:** {d['tun_uses']}")
+            st.markdown(f"**{tr('Stitches')}:** {d['tun_stitches']}")
         st.markdown(f"**Tip:** {d['tun_tip']}")
         if d['tun_links']:
             st.markdown("\n".join(d['tun_links']))
 
-    with st.expander("Care"):
-        st.markdown(f"**Care:** {d['care']}")
-        st.markdown(f"**Yardage:** {d['yardage']}")
-        st.markdown(f"**Substitute:** {d['substitute']}")
+    with st.expander(tr("Care")):
+        st.markdown(f"**{tr('Care')}:** {d['care']}")
+        st.markdown(f"**{tr('Yardage')}:** {d['yardage']}")
+        st.markdown(f"**{tr('Substitute')}:** {d['substitute']}")
 
 
 WORK_PAGE = r"""
@@ -557,9 +755,30 @@ render();
 """
 
 
+def localized_work_page():
+    page = WORK_PAGE
+    phrases = [
+        "My crochet work", "Photos are saved only on this phone. Nobody else can see them.",
+        "Name your project (optional)", "Take a photo", "Add from gallery",
+        "Nothing saved yet. Take your first photo!", "Download", "Delete",
+        "Delete this photo?", "Saving...", "Could not save this photo.",
+        "Saving is not available in this browser.",
+    ]
+    for phrase in phrases:
+        page = page.replace(phrase, tr(phrase))
+    code = st.session_state.get("language_code", "en")
+    direction = "rtl" if code == "ar" else "ltr"
+    page = page.replace('<div class="box">', f'<div class="box" dir="{direction}">')
+    page = page.replace("body{margin:0;", f"body{{direction:{direction};margin:0;")
+    return page
+
+
 def rows_box(items):
+    code = st.session_state.get("language_code", "en")
+    direction = "rtl" if code == "ar" else "ltr"
+    font = "'Noto Naskh Arabic',Arial,sans-serif" if code == "ar" else "'Plus Jakarta Sans',sans-serif"
     return ('<style>' + FONT + '</style>'
-            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;color:#1F2A24;padding:2px">'
+            f'<div dir="{direction}" style="font-family:{font};color:#1F2A24;padding:2px">'
             + ''.join(row(*i) for i in items) + '</div>')
 
 
@@ -567,33 +786,33 @@ if not st.session_state.entered:
     components.html(apply_theme(hero_page(), theme_name), height=470)
     left, mid, right = st.columns([1, 2, 1])
     with mid:
-        if st.button("Your crochet assistant", use_container_width=True):
+        if st.button(tr("Your crochet assistant"), use_container_width=True):
             st.session_state.sound = 'click'
             st.session_state.entered = True
             st.rerun()
 else:
-    st.markdown(apply_theme(BANNER, theme_name), unsafe_allow_html=True)
-    tab_helper, tab_start, tab_work = st.tabs(["Yarn Helper", "Start here", "My work"])
+    st.markdown(apply_theme(banner(), theme_name), unsafe_allow_html=True)
+    tab_helper, tab_start, tab_work = st.tabs([tr("Yarn Helper"), tr("Start here"), tr("My work")])
 
     with tab_helper:
-        st.markdown("**1.** Choose how to add your yarn. **2.** Add a clear photo. **3.** Read the result below.")
-        source = st.radio("How do you want to add your yarn?",
-                          ["Take a photo", "Upload a photo"], horizontal=True)
-        if source == "Take a photo":
-            chosen = st.camera_input("Take a photo of your yarn")
+        st.markdown(tr("1. Choose how to add your yarn. 2. Add a clear photo. 3. Read the result below."))
+        source = st.radio(tr("How do you want to add your yarn?"),
+                          [tr("Take a photo"), tr("Upload a photo")] , horizontal=True)
+        if source == tr("Take a photo"):
+            chosen = st.camera_input(tr("Take a photo of your yarn"))
         else:
-            chosen = st.file_uploader("Choose a photo from your gallery",
+            chosen = st.file_uploader(tr("Choose a photo from your gallery"),
                                       type=["jpg", "jpeg", "png", "webp"])
-        st.caption("Tip: good light and a close-up of the yarn work best.")
+        st.caption(tr("Tip: good light and a close-up of the yarn work best."))
 
         with st.container(border=True):
             if chosen is None:
-                st.write("Your result will appear here after you add a photo.")
+                st.write(tr("Your result will appear here after you add a photo."))
             else:
                 pil = Image.open(chosen)
-                if source == "Upload a photo":
+                if source == tr("Upload a photo"):
                     st.image(pil)
-                with st.spinner("Looking at your yarn..."):
+                with st.spinner(tr("Looking at your yarn...")):
                     message, data = predict(pil)
                 if data is None:
                     st.warning(message)
@@ -605,9 +824,9 @@ else:
                         play_sound('done')
 
     with tab_start:
-        watch, stitches, tools = st.tabs(["Watch", "Stitches", "Tools"])
+        watch, stitches, tools = st.tabs([tr("Watch"), tr("Stitches"), tr("Tools")])
         with watch:
-            st.markdown("Watch these in order, they start from the very basics.")
+            st.markdown(tr("Watch these in order, they start from the very basics."))
             components.iframe(f"https://www.youtube.com/embed/videoseries?list={PLAYLIST}", height=300)
             st.markdown(f"[Open the playlist on YouTube](https://youtube.com/playlist?list={PLAYLIST})")
         with stitches:
@@ -616,9 +835,9 @@ else:
             components.html(apply_theme(rows_box(TOOLS), theme_name), height=120 * len(TOOLS) + 30)
 
     with tab_work:
-        components.html(apply_theme(WORK_PAGE, theme_name), height=720, scrolling=True)
+        components.html(apply_theme(localized_work_page(), theme_name), height=720, scrolling=True)
 
-    if st.button("Back to welcome"):
+    if st.button(tr("Back to welcome")):
         st.session_state.sound = 'click'
         st.session_state.entered = False
         st.rerun()
