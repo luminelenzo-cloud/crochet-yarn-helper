@@ -242,6 +242,64 @@ div[role="radiogroup"] label:has(input:checked) p {color:#fff;}
 </style>
 """
 
+# ---------------------------------------------------------------- themes
+
+THEMES = {
+    "Sage & Forest": {
+        "#1E4D3B": "#1E4D3B", "#17392C": "#17392C",
+        "#F6F7F2": "#F6F7F2", "#EAEEE3": "#EAEEE3",
+        "#1F2A24": "#1F2A24", "#5F6B63": "#5F6B63",
+        "#D5DBCD": "#D5DBCD", "#E3E7DC": "#E3E7DC",
+        "#EEF2E8": "#EEF2E8", "#E4ECE0": "#E4ECE0",
+        "#C9D3BF": "#C9D3BF", "#E9F0E4": "#E9F0E4",
+        "#9DB58F": "#9DB58F", "#C77B5A": "#C77B5A",
+        "#6E8F72": "#6E8F72",
+    },
+    "Terracotta": {
+        "#1E4D3B": "#A64F3C", "#17392C": "#853D30",
+        "#F6F7F2": "#FBF3EF", "#EAEEE3": "#F4DED5",
+        "#1F2A24": "#392720", "#5F6B63": "#80665D",
+        "#D5DBCD": "#E7C8BC", "#E3E7DC": "#EBD8D0",
+        "#EEF2E8": "#F8E8E0", "#E4ECE0": "#F1D9CE",
+        "#C9D3BF": "#DDB8A8", "#E9F0E4": "#F5E4DA",
+        "#9DB58F": "#A7AD8A", "#C77B5A": "#C87955",
+        "#6E8F72": "#9B755F",
+    },
+    "Berry Rose": {
+        "#1E4D3B": "#8A3F67", "#17392C": "#6F3152",
+        "#F6F7F2": "#FFF6F8", "#EAEEE3": "#F4E2E9",
+        "#1F2A24": "#35242E", "#5F6B63": "#806B75",
+        "#D5DBCD": "#E8C9D5", "#E3E7DC": "#EEDAE2",
+        "#EEF2E8": "#F9EAF0", "#E4ECE0": "#F2DDE6",
+        "#C9D3BF": "#DEB8C9", "#E9F0E4": "#F7E8EE",
+        "#9DB58F": "#9AB3A0", "#C77B5A": "#C7838D",
+        "#6E8F72": "#92718A",
+    },
+    "Coastal Teal": {
+        "#1E4D3B": "#00666A", "#17392C": "#004F53",
+        "#F6F7F2": "#F2F8F8", "#EAEEE3": "#DCEEEF",
+        "#1F2A24": "#1D3032", "#5F6B63": "#607477",
+        "#D5DBCD": "#C6DCDD", "#E3E7DC": "#D9E7E8",
+        "#EEF2E8": "#E8F3F4", "#E4ECE0": "#DDEDEF",
+        "#C9D3BF": "#B8D2D4", "#E9F0E4": "#E0EEEE",
+        "#9DB58F": "#78B6B4", "#C77B5A": "#D6A78D",
+        "#6E8F72": "#4D9295",
+    },
+}
+
+
+def apply_theme(content, theme_name):
+    """Apply a palette in one pass so new colors are not replaced again."""
+    import re
+
+    colors = THEMES[theme_name]
+    pattern = re.compile(
+        "|".join(re.escape(c) for c in sorted(colors, key=len, reverse=True)),
+        re.IGNORECASE,
+    )
+    return pattern.sub(lambda m: colors[m.group(0).upper()], content)
+
+
 
 def photo(key):
     """Show your own photo if stitch_photos/<key>.jpg exists next to this file."""
@@ -342,8 +400,19 @@ try {{
 
 # ---------------------------------------------------------------- pages
 
-st.markdown(PAGE_CSS, unsafe_allow_html=True)
 st.session_state.setdefault('entered', False)
+st.session_state.setdefault('theme', 'Sage & Forest')
+
+theme_name = st.selectbox(
+    "🎨 Choose your theme",
+    list(THEMES.keys()),
+    key="theme",
+)
+
+st.markdown(
+    apply_theme(PAGE_CSS, theme_name),
+    unsafe_allow_html=True,
+)
 
 sound = st.session_state.pop('sound', None)
 if sound:
@@ -495,7 +564,7 @@ def rows_box(items):
 
 
 if not st.session_state.entered:
-    components.html(hero_page(), height=470)
+    components.html(apply_theme(hero_page(), theme_name), height=470)
     left, mid, right = st.columns([1, 2, 1])
     with mid:
         if st.button("Your crochet assistant", use_container_width=True):
@@ -503,7 +572,7 @@ if not st.session_state.entered:
             st.session_state.entered = True
             st.rerun()
 else:
-    st.markdown(BANNER, unsafe_allow_html=True)
+    st.markdown(apply_theme(BANNER, theme_name), unsafe_allow_html=True)
     tab_helper, tab_start, tab_work = st.tabs(["Yarn Helper", "Start here", "My work"])
 
     with tab_helper:
@@ -542,12 +611,12 @@ else:
             components.iframe(f"https://www.youtube.com/embed/videoseries?list={PLAYLIST}", height=300)
             st.markdown(f"[Open the playlist on YouTube](https://youtube.com/playlist?list={PLAYLIST})")
         with stitches:
-            components.html(rows_box(STITCHES), height=600, scrolling=True)
+            components.html(apply_theme(rows_box(STITCHES), theme_name), height=600, scrolling=True)
         with tools:
-            components.html(rows_box(TOOLS), height=120 * len(TOOLS) + 30)
+            components.html(apply_theme(rows_box(TOOLS), theme_name), height=120 * len(TOOLS) + 30)
 
     with tab_work:
-        components.html(WORK_PAGE, height=720, scrolling=True)
+        components.html(apply_theme(WORK_PAGE, theme_name), height=720, scrolling=True)
 
     if st.button("Back to welcome"):
         st.session_state.sound = 'click'
