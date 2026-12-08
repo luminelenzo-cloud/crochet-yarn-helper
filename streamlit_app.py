@@ -222,10 +222,34 @@ def sym(inner):
             + inner + '</svg>')
 
 
+# YouTube Short IDs. Leave '' for no video (the tools are photos only).
+VIDEOS = {
+    'chain': '7v-mssy5rKU',
+    'slip': 'y70CjT8XXnY',
+    'sc': 'xl-HOQFfhWI',
+    'hdc': '6IkAhQYJXec',
+    'dc': 'kIM2iQi14Z0',
+    'magic': 'F4eQO8RnAIY',
+    'hook': '', 'darning': '', 'scissors': '', 'markers': '', 'counter': '',
+}
+
+
 def row(icon_svg, title, desc, key):
+    vid = VIDEOS.get(key, '')
+    watch = ''
+    if vid:
+        watch = (f'<details data-v="{vid}" style="margin-top:6px">'
+                 '<summary style="cursor:pointer;color:#C2185B;font-weight:700;font-size:14px">&#9654; Watch video</summary></details>'
+                 '<script>(function(){var d=document.currentScript.previousElementSibling;'
+                 'd.addEventListener("toggle",function(){if(d.open&&!d.querySelector("iframe")){'
+                 'var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+d.dataset.v;'
+                 'f.style.cssText="width:200px;height:356px;border:0;border-radius:12px;margin-top:8px;display:block";'
+                 'f.allow="autoplay; encrypted-media; picture-in-picture";'
+                 'f.referrerPolicy="strict-origin-when-cross-origin";'
+                 'f.allowFullscreen=true;d.appendChild(f);}});})();</script>')
     return ('<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0D5DD">'
             f'<div style="flex:none;width:44px;text-align:center">{icon_svg}</div>'
-            f'<div style="flex:1"><b>{title}</b><div style="font-size:14px">{desc}</div></div>'
+            f'<div style="flex:1"><b>{title}</b><div style="font-size:14px">{desc}</div>{watch}</div>'
             f'{photo(key)}</div>')
 
 
@@ -249,10 +273,36 @@ TOOLS = [
 PLAYLIST = "PLLpVur4DPg1jlHpxaXYxXMDJK3AUCbwL_"
 
 
+# ---------------------------------------------------------------- sound
+
+def play_sound(kind):
+    notes = {'click': [[660, 0.08]],
+             'done': [[523, 0.12], [659, 0.12], [784, 0.25]]}[kind]
+    components.html(f"""
+<script>
+try {{
+  const AC = window.parent.AudioContext || window.parent.webkitAudioContext;
+  const ctx = new AC();
+  let t = ctx.currentTime;
+  for (const [f, d] of {notes}) {{
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.start(t); o.stop(t + d); t += d;
+  }}
+}} catch (e) {{}}
+</script>""", height=0)
+
+
 # ---------------------------------------------------------------- pages
 
 st.markdown(PAGE_CSS, unsafe_allow_html=True)
 st.session_state.setdefault('entered', False)
+
+sound = st.session_state.pop('sound', None)
+if sound:
+    play_sound(sound)
 
 
 def show_result(d):
@@ -297,6 +347,7 @@ if not st.session_state.entered:
     left, mid, right = st.columns([1, 2, 1])
     with mid:
         if st.button("Your crochet assistant", use_container_width=True):
+            st.session_state.sound = 'click'
             st.session_state.entered = True
             st.rerun()
 else:
@@ -324,6 +375,10 @@ else:
                     st.warning(message)
                 else:
                     show_result(data)
+                    key = (chosen.name, chosen.size)
+                    if st.session_state.get('last_done') != key:
+                        st.session_state.last_done = key
+                        play_sound('done')
 
     with tab_start:
         watch, stitches, tools = st.tabs(["Watch", "Stitches", "Tools"])
@@ -332,10 +387,11 @@ else:
             components.iframe(f"https://www.youtube.com/embed/videoseries?list={PLAYLIST}", height=300)
             st.markdown(f"[Open the playlist on YouTube](https://youtube.com/playlist?list={PLAYLIST})")
         with stitches:
-            components.html(rows_box(STITCHES), height=100 * len(STITCHES) + 30)
+            components.html(rows_box(STITCHES), height=600, scrolling=True)
         with tools:
             components.html(rows_box(TOOLS), height=100 * len(TOOLS) + 30)
 
     if st.button("Back to welcome"):
+        st.session_state.sound = 'click'
         st.session_state.entered = False
         st.rerun()
