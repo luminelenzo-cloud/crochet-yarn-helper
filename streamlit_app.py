@@ -2,8 +2,9 @@
 
 Files that must sit next to this one:
   yarn_model.keras, yarn_types.csv, patterns.csv
-Optional: a folder called stitch_photos with chain.jpg, slip.jpg, sc.jpg, hdc.jpg,
-  dc.jpg, magic.jpg, hook.jpg, darning.jpg, scissors.jpg, markers.jpg, counter.jpg
+Optional: hero.jpg (welcome picture) and a folder called stitch_photos with chain.jpg,
+  slip.jpg, sc.jpg, hdc.jpg, dc.jpg, magic.jpg, hook.jpg, darning.jpg, scissors.jpg,
+  markers.jpg, counter.jpg
 """
 import os
 import io
@@ -127,26 +128,29 @@ def predict(pil_img):
 
 # ---------------------------------------------------------------- design
 
+FONT = "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');"
+
+
 def icon(s):
     return (f'<svg width="{s}" height="{s}" viewBox="0 0 100 100" aria-label="logo">'
-            '<rect width="100" height="100" rx="24" fill="#C2185B"/>'
+            '<rect width="100" height="100" rx="24" fill="#1E4D3B"/>'
             '<path d="M22 84L78 24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'
             '<path d="M78 24c2-3 8-3 8 1.5 0 3.5-4.5 4-6.5 1.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-            '<circle cx="46" cy="58" r="25" fill="#FDE3EA"/>'
-            '<path d="M27 48c10 5 28 5 40-2M24 60c12 5 30 5 44-2M38 36c4 14 3 30-3 44" fill="none" stroke="#C2185B" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>'
-            '<path d="M68 52c8-2 6-12 14-14" fill="none" stroke="#FDE3EA" stroke-width="3" stroke-linecap="round"/></svg>')
+            '<circle cx="46" cy="58" r="25" fill="#E9F0E4"/>'
+            '<path d="M27 48c10 5 28 5 40-2M24 60c12 5 30 5 44-2M38 36c4 14 3 30-3 44" fill="none" stroke="#1E4D3B" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>'
+            '<path d="M68 52c8-2 6-12 14-14" fill="none" stroke="#E9F0E4" stroke-width="3" stroke-linecap="round"/></svg>')
 
 
 def ball(c, s, r, pos, d):
     return (f'<svg class="fl" style="{pos};--r:{r}deg;animation-delay:{d}s" width="{s}" height="{s}" viewBox="0 0 24 24">'
             f'<circle cx="12" cy="12" r="10.5" fill="{c}"/>'
-            '<path d="M4 9c5 2 11 2 16-1M3 14c6 2 12 2 18-1M9 2.5c1.5 6 1 13-1 19" fill="none" stroke="#5A2A3A" stroke-opacity=".35" stroke-width="1.1" stroke-linecap="round"/></svg>')
+            '<path d="M4 9c5 2 11 2 16-1M3 14c6 2 12 2 18-1M9 2.5c1.5 6 1 13-1 19" fill="none" stroke="#1F2A24" stroke-opacity=".35" stroke-width="1.1" stroke-linecap="round"/></svg>')
 
 
 def hook(c, s, r, pos, d):
     return (f'<svg class="fl" style="{pos};--r:{r}deg;animation-delay:{d}s" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke-linecap="round">'
             f'<path d="M4 20L16 8" stroke="{c}" stroke-width="3.6"/>'
-            '<path d="M16 8l2.6-2.6c1-1 2.6 0 1.8 1.3-.6.9-1.8.6-2.1 0" stroke="#5A2A3A" stroke-width="1.6"/></svg>')
+            '<path d="M16 8l2.6-2.6c1-1 2.6 0 1.8 1.3-.6.9-1.8.6-2.1 0" stroke="#1F2A24" stroke-width="1.6"/></svg>')
 
 
 def strand(c, w, r, pos, d):
@@ -154,49 +158,87 @@ def strand(c, w, r, pos, d):
             '<path d="M4 32c14-28 24 14 38-6s24-14 44-8"/></svg>')
 
 
-DECOR = (ball("#F2A0B8", 62, -12, "left:6px;top:8px", 0) + hook("#F9C6A8", 70, 28, "right:10px;top:10px", 1)
-         + ball("#F9C6A8", 40, 10, "right:18px;top:120px", 2) + strand("#B9D4B0", 84, -8, "left:4px;top:100px", 1.5))
+DECOR = (ball("#9DB58F", 62, -12, "left:10px;top:12px", 0) + hook("#C77B5A", 70, 28, "right:12px;top:12px", 1)
+         + ball("#C77B5A", 40, 10, "right:22px;top:130px", 2) + strand("#6E8F72", 84, -8, "left:4px;top:110px", 1.5))
 
-HERO_PAGE = """
-<style>
-body {margin:0; background:#FFF7F3; font-family:'Quicksand',sans-serif;}
-#hero {position:relative; height:230px; text-align:center;}
-#hero .ttl {position:relative; padding-top:70px;}
-#hero .ttl svg {display:block; margin:0 auto;}
-#hero h1 {margin:6px 0 0; color:#5A2A3A; font-size:28px;}
-#hero p {margin:4px 0 0; color:#7A5566;}
+
+def hero_page():
+    """Welcome card. If hero.jpg (or png/webp) exists next to this file, it is used as the picture."""
+    art = ''
+    for ext in ('jpg', 'jpeg', 'png', 'webp'):
+        p = os.path.join(HERE, f'hero.{ext}')
+        if os.path.exists(p):
+            im = Image.open(p).convert('RGB')
+            im.thumbnail((900, 900))
+            buf = io.BytesIO()
+            im.save(buf, 'JPEG', quality=82)
+            b64 = base64.b64encode(buf.getvalue()).decode()
+            art = '<img src="data:image/jpeg;base64,' + b64 + '" style="width:100%;height:100%;object-fit:cover">'
+            break
+    if not art:
+        art = DECOR + '<div class="mid">' + icon(72) + '</div>'
+    css = '<style>' + FONT + """
+body {margin:0; background:transparent; font-family:'Plus Jakarta Sans',sans-serif; color:#1F2A24;}
+.card {background:#fff; border-radius:28px; padding:16px; text-align:center; box-shadow:0 6px 24px rgba(30,77,59,.10);}
+.art {position:relative; height:230px; border-radius:20px; overflow:hidden; background:#EEF2E8;}
+.mid {position:absolute; left:0; right:0; top:80px;}
+.mid svg {display:block; margin:0 auto;}
+h1 {margin:16px 0 6px; font-size:24px; line-height:1.2; font-weight:800;}
+p {margin:0; font-size:14px; line-height:1.5; color:#5F6B63;}
 .fl {position:absolute; transform:rotate(var(--r)); animation:fl 5s ease-in-out infinite;}
 @keyframes fl {0%,100%{transform:translateY(0) rotate(var(--r))} 50%{transform:translateY(-10px) rotate(var(--r))}}
 @media (prefers-reduced-motion: reduce) {.fl {animation:none;}}
-</style>
-<div id="hero">""" + DECOR + '<div class="ttl">' + icon(64) + """
-<h1>Crochet Yarn Helper</h1>
-<p>Snap your yarn, get the hook size, tips and patterns.</p></div></div>
-"""
+</style>"""
+    body = ('<div class="card"><div class="art">' + art + '</div>'
+            '<h1>Cozy crochet, one stitch at a time</h1>'
+            '<p>Snap any yarn to find the right hook size, learn beginner stitches, and keep your projects in one tidy place.</p></div>')
+    return css + body
 
-BANNER = ('<div style="display:flex;align-items:center;gap:12px;padding:22px 20px;'
-          'border-radius:0 0 28px 28px;background:#F9C6D4;margin-bottom:12px">' + icon(46) +
-          '<div><h1 style="margin:0;font-size:22px;color:#5A2A3A">Crochet Yarn Helper</h1>'
-          '<p style="margin:4px 0 0;font-size:14px;color:#5A2A3A">Snap your yarn, get the hook size, tips and patterns.</p></div></div>')
+
+BANNER = ('<div style="display:flex;align-items:center;gap:10px;padding:4px 2px 14px">' + icon(40) +
+          '<div style="font-weight:800;font-size:20px;color:#1F2A24">Crochet Yarn Helper</div></div>')
 
 PAGE_CSS = """
 <style>
-.stApp {background:#FFF7F3;}
-.block-container {max-width:560px; padding-top:1rem;}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+.stApp {background:#F6F7F2;}
+.stApp, .stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp button {font-family:'Plus Jakarta Sans',sans-serif;}
+.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp label {color:#1F2A24;}
+.stApp a {color:#1E4D3B; font-weight:700;}
+.block-container {max-width:520px; padding-top:1rem;}
 header[data-testid="stHeader"] {background:transparent;}
-div.stButton > button {background:#F9C6D4; color:#5A2A3A; border:0; border-radius:999px;
-    font-weight:700; padding:0.5rem 1.5rem; box-shadow:0 6px 18px rgba(194,24,91,.15);}
-div.stButton > button:hover {background:#F2A0B8; color:#5A2A3A;}
+
+div.stButton > button {background:#1E4D3B; color:#fff; border:0; border-radius:999px;
+    font-weight:700; padding:0.7rem 1.5rem; box-shadow:0 6px 18px rgba(30,77,59,.18);}
+div.stButton > button p {color:#fff;}
+div.stButton > button:hover {background:#17392C; color:#fff;}
+
+div[data-baseweb="tab-list"] {background:#EAEEE3; border-radius:999px; padding:4px; gap:4px;}
+button[data-baseweb="tab"] {border-radius:999px; height:auto; padding:8px 14px; flex:1;}
+button[data-baseweb="tab"][aria-selected="true"] {background:#1E4D3B;}
+button[data-baseweb="tab"][aria-selected="true"] p {color:#fff;}
+div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"] {display:none;}
+
 div[data-testid="stVerticalBlockBorderWrapper"] {background:#fff; border-radius:20px;}
-.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp label {color:#4A3040;}
-.stApp a {color:#C2185B; font-weight:700;}
-div[role="radiogroup"] label {background:#fff; border:1.5px solid #E7A3B8; border-radius:999px; padding:6px 16px; margin-right:6px;}
-div[role="radiogroup"] label:has(input:checked) {background:#F9C6D4; border-color:#C2185B;}
-[data-testid="stFileUploaderDropzone"] {background:#fff; border:2px dashed #E7A3B8; border-radius:24px; padding:24px;}
-[data-testid="stFileUploaderDropzone"] button {background:#F9C6D4; color:#5A2A3A; border:0; border-radius:999px; font-weight:700;}
-[data-testid="stCameraInput"] > div {border-radius:24px; overflow:hidden;}
-[data-testid="stCameraInput"] button {background:#F9C6D4; color:#5A2A3A; border:0; border-radius:999px; font-weight:700;}
-[data-testid="stExpander"] {background:#fff; border:0; border-radius:18px; box-shadow:0 4px 14px rgba(194,24,91,.10);}
+
+div[role="radiogroup"] {gap:8px;}
+div[role="radiogroup"] label {background:#fff; border:1.5px solid #D5DBCD; border-radius:999px; padding:8px 18px; margin-right:0;}
+label[data-baseweb="radio"] > div:first-child {display:none;}
+div[role="radiogroup"] label:has(input:checked) {background:#1E4D3B; border-color:#1E4D3B;}
+div[role="radiogroup"] label:has(input:checked) p {color:#fff;}
+
+[data-testid="stFileUploaderDropzone"] {background:#fff; border:2px dashed #C9D3BF; border-radius:20px; padding:24px;}
+[data-testid="stFileUploaderDropzone"] button {background:#1E4D3B; color:#fff; border:0; border-radius:999px; font-weight:700;}
+[data-testid="stCameraInput"] > div {border-radius:20px; overflow:hidden;}
+[data-testid="stCameraInput"] button {background:#1E4D3B; color:#fff; border:0; border-radius:999px; font-weight:700;}
+[data-testid="stImage"] img {border-radius:16px;}
+
+[data-testid="stExpander"] {background:#fff; border:1px solid #E3E7DC; border-radius:16px; box-shadow:none;}
+[data-testid="stExpander"] summary {font-weight:700;}
+
+.hook-row {display:flex; justify-content:space-between; align-items:center; background:#E4ECE0;
+    border-radius:14px; padding:12px 16px; margin:4px 0 12px; font-size:14px;}
+.hook-row span {color:#1E4D3B; font-weight:800;}
 </style>
 """
 
@@ -217,7 +259,7 @@ def photo(key):
 
 
 def sym(inner):
-    return ('<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5A2A3A" '
+    return ('<svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#1E4D3B" '
             'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             + inner + '</svg>')
 
@@ -239,7 +281,7 @@ def row(icon_svg, title, desc, key):
     watch = ''
     if vid:
         watch = (f'<details data-v="{vid}" style="margin-top:6px">'
-                 '<summary style="cursor:pointer;color:#C2185B;font-weight:700;font-size:14px">&#9654; Watch video</summary></details>'
+                 '<summary style="cursor:pointer;color:#1E4D3B;font-weight:700;font-size:14px">&#9654; Watch video</summary></details>'
                  '<script>(function(){var d=document.currentScript.previousElementSibling;'
                  'd.addEventListener("toggle",function(){if(d.open&&!d.querySelector("iframe")){'
                  'var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+d.dataset.v;'
@@ -247,15 +289,18 @@ def row(icon_svg, title, desc, key):
                  'f.allow="autoplay; encrypted-media; picture-in-picture";'
                  'f.referrerPolicy="strict-origin-when-cross-origin";'
                  'f.allowFullscreen=true;d.appendChild(f);}});})();</script>')
-    return ('<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0D5DD">'
-            f'<div style="flex:none;width:44px;text-align:center">{icon_svg}</div>'
-            f'<div style="flex:1"><b>{title}</b><div style="font-size:14px">{desc}</div>{watch}</div>'
+    return ('<div style="display:flex;align-items:flex-start;gap:12px;padding:12px;margin-bottom:10px;'
+            'background:#fff;border:1px solid #E3E7DC;border-radius:16px">'
+            '<div style="flex:none;width:44px;height:44px;border-radius:12px;background:#EEF2E8;'
+            f'display:flex;align-items:center;justify-content:center">{icon_svg}</div>'
+            f'<div style="flex:1"><b>{title}</b>'
+            f'<div style="font-size:14px;color:#5F6B63;margin-top:2px">{desc}</div>{watch}</div>'
             f'{photo(key)}</div>')
 
 
 STITCHES = [
     (sym('<ellipse cx="20" cy="20" rx="12" ry="7"/>'), "Chain (ch)", "The base of every project", "chain"),
-    (sym('<circle cx="20" cy="20" r="4.5" fill="#5A2A3A"/>'), "Slip stitch (sl st)", "Joins rounds and finishes the edge", "slip"),
+    (sym('<circle cx="20" cy="20" r="4.5" fill="#1E4D3B"/>'), "Slip stitch (sl st)", "Joins rounds and finishes the edge", "slip"),
     (sym('<path d="M20 8v24M8 20h24"/>'), "Single crochet (sc)", "The easiest stitch, tight and dense", "sc"),
     (sym('<path d="M10 9h20M20 9v24"/>'), "Half double crochet (hdc)", "Between single and double crochet", "hdc"),
     (sym('<path d="M10 9h20M20 9v24M14 18l12-5"/>'), "Double crochet (dc)", "Taller stitch, works up fast", "dc"),
@@ -267,7 +312,7 @@ TOOLS = [
     (sym('<path d="M6 34L33 7"/><ellipse cx="33" cy="7" rx="2" ry="4.5" transform="rotate(45 33 7)"/>'), "Darning needle", "Also called a yarn needle, for weaving in ends", "darning"),
     (sym('<circle cx="12" cy="30" r="4"/><circle cx="28" cy="30" r="4"/><path d="M15 27L30 8M25 27L10 8"/>'), "Scissors", "Small and sharp", "scissors"),
     (sym('<circle cx="20" cy="22" r="9"/><path d="M20 13v-5"/>'), "Stitch markers", "Mark the start of a round", "markers"),
-    (sym('<rect x="8" y="10" width="24" height="20" rx="4"/><text x="20" y="25" text-anchor="middle" font-size="12" fill="#5A2A3A" stroke="none">12</text>'), "Row counter", "Keeps track of your rows", "counter"),
+    (sym('<rect x="8" y="10" width="24" height="20" rx="4"/><text x="20" y="25" text-anchor="middle" font-size="12" fill="#1E4D3B" stroke="none">12</text>'), "Row counter", "Keeps track of your rows", "counter"),
 ]
 
 PLAYLIST = "PLLpVur4DPg1jlHpxaXYxXMDJK3AUCbwL_"
@@ -335,22 +380,23 @@ components.html("""
 
 def show_result(d):
     st.markdown(f"### {d['title']}  ({d['conf'] * 100:.0f}% sure)")
-    st.markdown(f"**Hook:** {d['hook']}")
+    st.markdown(f'<div class="hook-row"><b>Hook size</b><span>{d["hook"]}</span></div>',
+                unsafe_allow_html=True)
     st.markdown(f"**Best uses:** {d['uses']}")
 
-    with st.expander("Tips and common mistakes", expanded=True):
+    with st.expander("Tips", expanded=True):
         st.markdown(f"**Tip:** {d['tip']}")
         st.markdown(f"**Common mistake:** {d['mistake']}")
         st.markdown(f"**Best stitches:** {d['stitches']}")
         st.markdown(f"**Difficulty:** {d['difficulty']}")
 
-    with st.expander("Patterns for this yarn", expanded=True):
+    with st.expander("Patterns", expanded=True):
         if d['patterns']:
             st.markdown("\n".join(d['patterns']))
         else:
             st.write("No pattern added yet.")
 
-    with st.expander("Tunisian crochet option"):
+    with st.expander("Tunisian"):
         st.markdown(f"**Suitability:** {d['tun_suit']}")
         if d['tun_suit'] != 'rarely':
             st.markdown(f"**Best uses:** {d['tun_uses']}")
@@ -359,7 +405,7 @@ def show_result(d):
         if d['tun_links']:
             st.markdown("\n".join(d['tun_links']))
 
-    with st.expander("Care, yardage and substitutes"):
+    with st.expander("Care"):
         st.markdown(f"**Care:** {d['care']}")
         st.markdown(f"**Yardage:** {d['yardage']}")
         st.markdown(f"**Substitute:** {d['substitute']}")
@@ -367,26 +413,27 @@ def show_result(d):
 
 WORK_PAGE = r"""
 <style>
-body{margin:0;font-family:sans-serif;color:#4A3040}
-.box{background:#fff;border-radius:20px;padding:14px 16px}
-h3{margin:0 0 4px;color:#5A2A3A}
-p.s{margin:0 0 12px;font-size:14px}
-.btn{display:inline-block;background:#F9C6D4;color:#5A2A3A;border-radius:999px;font-weight:700;padding:10px 18px;margin:0 6px 8px 0;cursor:pointer;font-size:15px}
-input[type=text]{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #E7A3B8;border-radius:14px;font-size:15px;margin-bottom:10px}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:#1F2A24;background:transparent}
+h3{margin:0 0 4px;color:#1F2A24;font-size:18px}
+p.s{margin:0 0 12px;font-size:13px;color:#5F6B63}
+.btn{display:inline-block;background:#1E4D3B;color:#fff;border:1.5px solid #1E4D3B;border-radius:999px;font-weight:700;padding:10px 18px;margin:0 6px 8px 0;cursor:pointer;font-size:14px}
+.btn.alt{background:#fff;color:#1E4D3B}
+input[type=text]{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #D5DBCD;border-radius:14px;font-size:15px;margin-bottom:10px;background:#fff;font-family:inherit}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.card{background:#FFF7F3;border-radius:16px;overflow:hidden;padding-bottom:4px}
+.card{background:#fff;border:1px solid #E3E7DC;border-radius:16px;overflow:hidden;padding-bottom:4px}
 .card img{width:100%;height:140px;object-fit:cover;display:block}
-.card .t{padding:6px 8px;font-size:13px}
-.card .t b{display:block;color:#5A2A3A}
-.card a,.card button{font-size:13px;color:#C2185B;font-weight:700;background:none;border:0;padding:4px 8px;cursor:pointer;text-decoration:none}
-.msg{font-size:14px;margin-top:8px}
+.card .t{padding:8px 10px;font-size:13px;color:#5F6B63}
+.card .t b{display:block;color:#1F2A24;font-size:14px}
+.card a,.card button{font-size:13px;color:#1E4D3B;font-weight:700;background:none;border:0;padding:4px 10px;cursor:pointer;text-decoration:none;font-family:inherit}
+.msg{font-size:13px;margin-top:8px;color:#5F6B63}
 </style>
 <div class="box">
 <h3>My crochet work</h3>
 <p class="s">Photos are saved only on this phone. Nobody else can see them.</p>
 <input type="text" id="name" placeholder="Name your project (optional)" maxlength="40">
 <label class="btn" for="cam">Take a photo</label>
-<label class="btn" for="gal">Add from gallery</label>
+<label class="btn alt" for="gal">Add from gallery</label>
 <input id="cam" type="file" accept="image/*" capture="environment" hidden>
 <input id="gal" type="file" accept="image/*" hidden>
 <div class="msg" id="msg"></div>
@@ -442,12 +489,13 @@ render();
 
 
 def rows_box(items):
-    return ('<div style="font-family:sans-serif;color:#4A3040;background:#fff;'
-            'border-radius:20px;padding:6px 16px">' + ''.join(row(*i) for i in items) + '</div>')
+    return ('<style>' + FONT + '</style>'
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;color:#1F2A24;padding:2px">'
+            + ''.join(row(*i) for i in items) + '</div>')
 
 
 if not st.session_state.entered:
-    components.html(HERO_PAGE, height=250)
+    components.html(hero_page(), height=470)
     left, mid, right = st.columns([1, 2, 1])
     with mid:
         if st.button("Your crochet assistant", use_container_width=True):
@@ -473,8 +521,11 @@ else:
             if chosen is None:
                 st.write("Your result will appear here after you add a photo.")
             else:
+                pil = Image.open(chosen)
+                if source == "Upload a photo":
+                    st.image(pil)
                 with st.spinner("Looking at your yarn..."):
-                    message, data = predict(Image.open(chosen))
+                    message, data = predict(pil)
                 if data is None:
                     st.warning(message)
                 else:
@@ -493,7 +544,7 @@ else:
         with stitches:
             components.html(rows_box(STITCHES), height=600, scrolling=True)
         with tools:
-            components.html(rows_box(TOOLS), height=100 * len(TOOLS) + 30)
+            components.html(rows_box(TOOLS), height=120 * len(TOOLS) + 30)
 
     with tab_work:
         components.html(WORK_PAGE, height=720, scrolling=True)
