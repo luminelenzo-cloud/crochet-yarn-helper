@@ -287,7 +287,7 @@ try {{
   for (const [f, d] of {notes}) {{
     const o = ctx.createOscillator(); const g = ctx.createGain();
     o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
-    g.gain.setValueAtTime(0.15, t);
+    g.gain.setValueAtTime(0.5, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + d);
     o.start(t); o.stop(t + d); t += d;
   }}
@@ -303,6 +303,34 @@ st.session_state.setdefault('entered', False)
 sound = st.session_state.pop('sound', None)
 if sound:
     play_sound(sound)
+
+components.html("""
+<script>
+(function () {
+  const w = window.parent;
+  if (w.__crochetClick) return;
+  w.__crochetClick = true;
+  const AC = w.AudioContext || w.webkitAudioContext;
+  let ctx;
+  w.document.addEventListener('click', function (e) {
+    if (!e.target.closest('[role="tab"], [data-testid="stExpander"] summary, div[role="radiogroup"] label')) return;
+    try {
+      ctx = ctx || new AC();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.frequency.value = 600;
+      o.connect(g);
+      g.connect(ctx.destination);
+      const t = ctx.currentTime;
+      g.gain.setValueAtTime(0.5, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      o.start(t);
+      o.stop(t + 0.08);
+    } catch (err) {}
+  }, true);
+})();
+</script>
+""", height=0)
 
 
 def show_result(d):
@@ -337,6 +365,82 @@ def show_result(d):
         st.markdown(f"**Substitute:** {d['substitute']}")
 
 
+WORK_PAGE = r"""
+<style>
+body{margin:0;font-family:sans-serif;color:#4A3040}
+.box{background:#fff;border-radius:20px;padding:14px 16px}
+h3{margin:0 0 4px;color:#5A2A3A}
+p.s{margin:0 0 12px;font-size:14px}
+.btn{display:inline-block;background:#F9C6D4;color:#5A2A3A;border-radius:999px;font-weight:700;padding:10px 18px;margin:0 6px 8px 0;cursor:pointer;font-size:15px}
+input[type=text]{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #E7A3B8;border-radius:14px;font-size:15px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.card{background:#FFF7F3;border-radius:16px;overflow:hidden;padding-bottom:4px}
+.card img{width:100%;height:140px;object-fit:cover;display:block}
+.card .t{padding:6px 8px;font-size:13px}
+.card .t b{display:block;color:#5A2A3A}
+.card a,.card button{font-size:13px;color:#C2185B;font-weight:700;background:none;border:0;padding:4px 8px;cursor:pointer;text-decoration:none}
+.msg{font-size:14px;margin-top:8px}
+</style>
+<div class="box">
+<h3>My crochet work</h3>
+<p class="s">Photos are saved only on this phone. Nobody else can see them.</p>
+<input type="text" id="name" placeholder="Name your project (optional)" maxlength="40">
+<label class="btn" for="cam">Take a photo</label>
+<label class="btn" for="gal">Add from gallery</label>
+<input id="cam" type="file" accept="image/*" capture="environment" hidden>
+<input id="gal" type="file" accept="image/*" hidden>
+<div class="msg" id="msg"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+var DB='crochet-archive', ST='works';
+var msg=document.getElementById('msg'), grid=document.getElementById('grid');
+function openDb(){return new Promise(function(res,rej){var r=indexedDB.open(DB,1);
+  r.onupgradeneeded=function(){r.result.createObjectStore(ST,{keyPath:'id'});};
+  r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function tx(mode,fn){return openDb().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction(ST,mode);var out=fn(t.objectStore(ST));
+  t.oncomplete=function(){res(out&&out.result);};t.onerror=function(){rej(t.error);};});});}
+function getAll(){return tx('readonly',function(s){return s.getAll();});}
+function put(it){return tx('readwrite',function(s){return s.put(it);});}
+function remove(id){return tx('readwrite',function(s){return s.delete(id);});}
+function shrink(file){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var k=Math.min(1,1000/Math.max(img.width,img.height));
+    var c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    res(c.toDataURL('image/jpeg',0.8));};
+  img.onerror=function(){rej(new Error('bad image'));};img.src=url;});}
+function render(){getAll().then(function(items){
+  items.sort(function(a,b){return b.id-a.id;});
+  grid.innerHTML='';
+  if(!items.length){msg.textContent='Nothing saved yet. Take your first photo!';return;}
+  msg.textContent=items.length+' saved';
+  items.forEach(function(it){
+    var card=document.createElement('div');card.className='card';
+    var im=document.createElement('img');im.src=it.data;card.appendChild(im);
+    var t=document.createElement('div');t.className='t';
+    var b=document.createElement('b');b.textContent=it.name||'My project';
+    var d=document.createElement('span');d.textContent=new Date(it.id).toLocaleDateString();
+    t.appendChild(b);t.appendChild(d);card.appendChild(t);
+    var a=document.createElement('a');a.textContent='Download';a.href=it.data;a.download=(it.name||'crochet')+'.jpg';
+    var x=document.createElement('button');x.textContent='Delete';
+    x.onclick=function(){if(confirm('Delete this photo?')){remove(it.id).then(render);}};
+    card.appendChild(a);card.appendChild(x);grid.appendChild(card);
+  });
+}).catch(function(){msg.textContent='Saving is not available in this browser.';});}
+function add(file){if(!file)return;msg.textContent='Saving...';
+  shrink(file).then(function(data){
+    return put({id:Date.now(),name:document.getElementById('name').value.trim(),data:data});})
+  .then(function(){document.getElementById('name').value='';render();})
+  .catch(function(){msg.textContent='Could not save this photo.';});}
+['cam','gal'].forEach(function(id){var el=document.getElementById(id);
+  el.onchange=function(){add(el.files[0]);el.value='';};});
+render();
+</script>
+"""
+
+
 def rows_box(items):
     return ('<div style="font-family:sans-serif;color:#4A3040;background:#fff;'
             'border-radius:20px;padding:6px 16px">' + ''.join(row(*i) for i in items) + '</div>')
@@ -352,7 +456,7 @@ if not st.session_state.entered:
             st.rerun()
 else:
     st.markdown(BANNER, unsafe_allow_html=True)
-    tab_helper, tab_start = st.tabs(["Yarn Helper", "Start here"])
+    tab_helper, tab_start, tab_work = st.tabs(["Yarn Helper", "Start here", "My work"])
 
     with tab_helper:
         st.markdown("**1.** Choose how to add your yarn. **2.** Add a clear photo. **3.** Read the result below.")
@@ -390,6 +494,9 @@ else:
             components.html(rows_box(STITCHES), height=600, scrolling=True)
         with tools:
             components.html(rows_box(TOOLS), height=100 * len(TOOLS) + 30)
+
+    with tab_work:
+        components.html(WORK_PAGE, height=720, scrolling=True)
 
     if st.button("Back to welcome"):
         st.session_state.sound = 'click'
